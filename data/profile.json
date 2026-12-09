@@ -1,0 +1,97 @@
+{
+  "id": "profile",
+
+  "personal": {
+    "firstName": "Benjie",
+    "lastName": "Maybuena",
+    "displayName": "Benjie Maybuena",
+    "title": "Full Stack Web Developer",
+    "headline": "Building scalable backend systems and modern web applications through clean architecture, thoughtful engineering, and continuous learning.",
+    "location": {
+      "country": "Philippines"
+    },
+    "availability": "Open to professional opportunities"
+  },
+
+  "about": {
+    "summary": "Welcome to my workspace — this is my POV as a Full Stack Web Developer. Some object in this room represents a piece of my professional profile: my projects, experience, skills, and the technologies I work with daily.",
+    "careerObjective": "To engineer reliable, maintainable, and scalable software solutions while continuously growing as a software engineer and contributing to meaningful products."
+  },
+
+  "professionalProfile": {
+    "currentRole": "Backend Web Developer",
+    "currentCompany": "ThinkBIT Solutions",
+    "specialization": [
+      "Backend Development",
+      "System Architecture",
+      "RESTful API Development",
+      "Enterprise Systems",
+      "Laravel Development",
+      "Software Engineering"
+    ]
+  },
+
+  "yearsOfExperience": {
+    "professional": 3,
+    "industryStart": 2023
+  },
+
+  "strengths": [
+    "Backend Architecture",
+    "Laravel Framework",
+    "API Design",
+    "Database Design",
+    "System Integration",
+    "Software Testing",
+    "CI/CD",
+    "Problem Solving",
+    "Agile Development",
+    "Technical Leadership"
+  ],
+
+  "coreValues": [
+    "Clean Code",
+    "Maintainability",
+    "Continuous Learning",
+    "Scalable Solutions",
+    "Team Collaboration",
+    "Engineering Excellence"
+  ],
+
+  "interests": [
+    "Software Engineering",
+    "System Design",
+    "Backend Development",
+    "Modern Web Technologies",
+    "Developer Experience",
+    "Automation"
+  ],
+
+  "featuredProjectIds": [
+    "mystery-exchange",
+    "interactive-3d-ai-portfolio",
+    "tbe-onsite",
+    "loyalty-program-management-system",
+    "hotel",
+    "pharma-mediko"
+  ],
+
+  "quickFacts": {
+    "graduationAward": "Magna Cum Laude",
+    "academicRecognition": "Batch Valedictorian",
+    "codeCompetition": "Local Champion - Codefest 2019",
+    "preferredStack": [
+      "Laravel",
+      "PHP",
+      "JavaScript",
+      "React",
+      "MySQL"
+    ]
+  },
+
+  "metadata": {
+    "version": 1,
+    "lastUpdated": "2026-06-30",
+    "source": "maybuena-cv.pdf"
+  }
+}
