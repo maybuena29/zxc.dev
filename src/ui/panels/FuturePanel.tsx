@@ -7,7 +7,7 @@ export const FuturePanel: React.FC = () => {
       {futureData.goals.map((goal) => (
         <div
           key={goal.title}
-          className="rounded-xl border border-slate-800 bg-slate-900/75 p-4 space-y-2.5"
+          className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-2.5"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-slate-100">{goal.title}</h3>

@@ -13,7 +13,7 @@
 - Avoid unnecessary dependencies and overengineering.
 - Preserve existing portfolio assets and data.
 - Do not expose sensitive information.
-- Do not switch branches or perform Git operations.
+- Direct Git access (creating branches, committing, pushing, and opening PRs to `main` with concise descriptions) is permitted, but always ask the user before committing and pushing; never merge into `main` without explicit approval.
 - Do not deploy or publish without explicit approval.
 - Test the production build before declaring the work complete.
 - Maintain Netlify deployment compatibility.

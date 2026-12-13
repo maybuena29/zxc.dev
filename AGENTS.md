@@ -396,20 +396,15 @@ Follow these rules for every task:
 
 When modifying existing code, follow the project's established coding style while maintaining correct engineering practices.
 
-## 15. Git and Branch Safety
+## 15. Git, Branch, and Pull Request Workflow
 
-The developer will prepare the new branch manually.
+Direct repository access is permitted under the following safeguards:
 
-- Do not create branches.
-- Do not switch branches.
-- Do not checkout other branches.
-- Do not reset or revert changes.
-- Do not amend commits.
-- Do not force-push.
-- Do not perform unrelated Git operations.
-- Do not overwrite or discard existing working-tree changes.
-
-Keep implementation changes within the current working branch.
+- Feature branches may be created from the active development base when needed for a task.
+- Always ask the user for confirmation before committing and pushing changes, unless explicitly authorized in the current request.
+- Creating a Pull Request targeting `main` with a short, accurate, and concise description of all changes made is permitted when authorized.
+- Never merge into `main` without explicit user approval; the developer merges PRs manually.
+- Do not reset, revert, amend published commits, force-push, or discard working-tree changes destructively.
 
 ## 16. Testing and Verification
 

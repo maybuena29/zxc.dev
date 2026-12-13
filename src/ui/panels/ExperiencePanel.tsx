@@ -40,7 +40,7 @@ export const ExperiencePanel: React.FC = () => {
           {orderedExp.map((exp) => (
             <div
               key={exp.id}
-              className="rounded-xl border border-slate-800 bg-slate-900/75 p-4"
+              className="rounded-xl border border-slate-800 bg-slate-900 p-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -125,7 +125,7 @@ export const ExperiencePanel: React.FC = () => {
           {timelineData.map((item) => (
             <div
               key={item.id}
-              className="relative rounded-xl border border-slate-800 bg-slate-900/70 p-3"
+              className="relative rounded-xl border border-slate-800 bg-slate-900 p-3"
             >
               <span className="absolute -left-[21px] top-4 h-2.5 w-2.5 rounded-full bg-violet-400 ring-4 ring-slate-950" />
               <div className="flex items-center justify-between gap-2">

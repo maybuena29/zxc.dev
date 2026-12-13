@@ -17,7 +17,7 @@ export const ContactPanel: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-teal-500/25 bg-teal-500/10 p-4">
+      <div className="rounded-xl border border-teal-500/35 bg-slate-900 p-4">
         <p className="font-mono text-xs uppercase tracking-wider text-teal-300">
           Direct Communication
         </p>
@@ -49,7 +49,7 @@ export const ContactPanel: React.FC = () => {
           href={contactData.github.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/75 p-3.5 text-sm text-slate-200 transition hover:border-cyan-400/50"
+          className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900 p-3.5 text-sm text-slate-200 transition hover:border-cyan-400/50"
         >
           <span className="flex items-center gap-2.5">
             <Github className="h-4 w-4 text-cyan-400" />
@@ -65,7 +65,7 @@ export const ContactPanel: React.FC = () => {
           href={contactData.website}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/75 p-3.5 text-sm text-slate-200 transition hover:border-cyan-400/50"
+          className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900 p-3.5 text-sm text-slate-200 transition hover:border-cyan-400/50"
         >
           <span className="flex items-center gap-2.5">
             <Globe className="h-4 w-4 text-sky-400" />
@@ -79,7 +79,7 @@ export const ContactPanel: React.FC = () => {
       </div>
 
       {contactData.resume.enabled && (
-        <div className="rounded-xl border border-slate-800 bg-slate-900/75 p-4">
+        <div className="rounded-xl border border-slate-800 bg-slate-900 p-4">
           <div className="flex items-center gap-2.5">
             <FileText className="h-5 w-5 text-teal-400" />
             <div>

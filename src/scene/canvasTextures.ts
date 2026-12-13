@@ -625,134 +625,256 @@ export function getCitySkylineTexture(isNight: boolean): THREE.CanvasTexture {
 }
 
 /**
- * Dynamic browser-time + weather window sky & city skyline backdrop.
+ * Dynamic browser-time + weather window sky & realistic glowing cityscape backdrop.
  */
 export function getDynamicWindowSkyTexture(
   phase: SkyPhase,
   weather: WeatherType
 ): THREE.CanvasTexture {
-  const key = `win-sky-${phase}-${weather}`;
-  return createCachedCanvas(key, 512, 512, (ctx, w, h) => {
+  const key = `win-sky-v2-${phase}-${weather}`;
+  return createCachedCanvas(key, 1024, 1024, (ctx, w, h) => {
     const grad = ctx.createLinearGradient(0, 0, 0, h);
-    const isOvercast = weather === 'rain' || weather === 'storm' || weather === 'snow' || weather === 'cloudy';
+    const isOvercast =
+      weather === 'rain' || weather === 'storm' || weather === 'snow' || weather === 'cloudy';
 
     if (phase === 'night') {
-      grad.addColorStop(0, weather === 'storm' ? '#050811' : '#080e1f');
-      grad.addColorStop(0.65, isOvercast ? '#121b2d' : '#101d38');
-      grad.addColorStop(1, '#1e293b');
+      grad.addColorStop(0, weather === 'storm' ? '#050811' : '#0a1020');
+      grad.addColorStop(0.45, isOvercast ? '#182235' : '#11203d');
+      grad.addColorStop(0.76, '#1e293b');
+      grad.addColorStop(1, '#090d16');
     } else if (phase === 'dawn') {
-      grad.addColorStop(0, isOvercast ? '#334155' : '#3b4a7a');
-      grad.addColorStop(0.55, isOvercast ? '#64748b' : '#c08497');
+      grad.addColorStop(0, isOvercast ? '#334155' : '#2e3f6e');
+      grad.addColorStop(0.5, isOvercast ? '#64748b' : '#b46f89');
       grad.addColorStop(1, isOvercast ? '#94a3b8' : '#fdba74');
     } else if (phase === 'sunset') {
-      grad.addColorStop(0, isOvercast ? '#1e293b' : '#1e2a5a');
-      grad.addColorStop(0.55, isOvercast ? '#475569' : '#c2594e');
+      grad.addColorStop(0, isOvercast ? '#1e293b' : '#1a2752');
+      grad.addColorStop(0.5, isOvercast ? '#475569' : '#c05246');
       grad.addColorStop(1, isOvercast ? '#64748b' : '#f59e0b');
     } else {
-      // day
-      grad.addColorStop(0, isOvercast ? '#475569' : '#2563eb');
-      grad.addColorStop(0.6, isOvercast ? '#64748b' : '#60a5fa');
-      grad.addColorStop(1, isOvercast ? '#94a3b8' : '#bfdbfe');
+      grad.addColorStop(0, isOvercast ? '#3f4f66' : '#1d4ed8');
+      grad.addColorStop(0.55, isOvercast ? '#64748b' : '#60a5fa');
+      grad.addColorStop(1, isOvercast ? '#94a3b8' : '#dbeafe');
     }
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
-    // Stars & Moon at night when clear/sunny or partly cloudy
+    // Horizon warm/cyan atmospheric city haze
+    const horizonGlow = ctx.createRadialGradient(w * 0.52, h * 0.68, 30, w * 0.52, h * 0.68, 520);
+    horizonGlow.addColorStop(
+      0,
+      phase === 'night' ? 'rgba(234, 88, 12, 0.22)' : 'rgba(253, 224, 71, 0.22)'
+    );
+    horizonGlow.addColorStop(0.5, 'rgba(56, 189, 248, 0.14)');
+    horizonGlow.addColorStop(1, 'transparent');
+    ctx.fillStyle = horizonGlow;
+    ctx.fillRect(0, 0, w, h);
+
+    // Dramatic streaked cloud bands
+    const cloudAlpha = isOvercast ? 0.34 : 0.16;
+    for (let i = 0; i < 16; i++) {
+      const cy = 60 + i * 26;
+      const cx = ((i * 173) % (w - 200)) + 100;
+      const cw = 260 + (i % 4) * 95;
+      const cGrad = ctx.createLinearGradient(cx - cw / 2, cy, cx + cw / 2, cy);
+      cGrad.addColorStop(0, 'transparent');
+      cGrad.addColorStop(
+        0.5,
+        phase === 'night'
+          ? `rgba(148, 163, 184, ${cloudAlpha})`
+          : `rgba(241, 245, 249, ${cloudAlpha + 0.12})`
+      );
+      cGrad.addColorStop(1, 'transparent');
+      ctx.fillStyle = cGrad;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, cw / 2, 16 + (i % 3) * 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Moon / Stars or Sun
     if (phase === 'night' && weather !== 'storm' && weather !== 'rain') {
       ctx.fillStyle = '#e2e8f0';
-      for (let i = 0; i < 48; i++) {
-        const sx = (i * 97 + 23) % w;
-        const sy = (i * 53 + 17) % (h * 0.55);
-        const r = i % 5 === 0 ? 1.6 : 1.0;
-        ctx.globalAlpha = weather === 'sunny' ? 0.85 : 0.35;
+      for (let i = 0; i < 60; i++) {
+        const sx = (i * 131 + 29) % w;
+        const sy = (i * 67 + 19) % (h * 0.42);
+        ctx.globalAlpha = weather === 'sunny' ? 0.78 : 0.3;
         ctx.beginPath();
-        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.arc(sx, sy, i % 6 === 0 ? 2 : 1.1, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
-
-      if (weather === 'sunny' || weather === 'cloudy') {
-        ctx.fillStyle = '#fef3c7';
-        ctx.beginPath();
-        ctx.arc(w * 0.72, h * 0.24, 24, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#0c162c';
-        ctx.beginPath();
-        ctx.arc(w * 0.755, h * 0.22, 21, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    // Sun glow for sunny dawn/day/sunset
-    if (phase !== 'night' && weather === 'sunny') {
-      const sunY = phase === 'day' ? h * 0.24 : h * 0.48;
-      const sunRad = ctx.createRadialGradient(w * 0.72, sunY, 6, w * 0.72, sunY, 90);
-      sunRad.addColorStop(0, '#fef08a');
-      sunRad.addColorStop(0.35, 'rgba(253, 224, 71, 0.45)');
+    } else if (phase !== 'night' && weather === 'sunny') {
+      const sunY = phase === 'day' ? h * 0.2 : h * 0.42;
+      const sunRad = ctx.createRadialGradient(w * 0.74, sunY, 10, w * 0.74, sunY, 140);
+      sunRad.addColorStop(0, '#fef9c3');
+      sunRad.addColorStop(0.35, 'rgba(253, 224, 71, 0.48)');
       sunRad.addColorStop(1, 'transparent');
       ctx.fillStyle = sunRad;
       ctx.fillRect(0, 0, w, h);
     }
 
-    // Soft layered clouds for cloudy / rain / storm / snow
-    if (isOvercast) {
-      const cloudCol =
-        phase === 'night'
-          ? 'rgba(30, 41, 59, 0.72)'
-          : weather === 'storm'
-            ? 'rgba(51, 65, 85, 0.82)'
-            : 'rgba(226, 232, 240, 0.48)';
-      ctx.fillStyle = cloudCol;
-      [
-        [110, 120, 68],
-        [170, 112, 52],
-        [330, 155, 76],
-        [400, 148, 56],
-        [230, 195, 62],
-      ].forEach(([cx, cy, cr]) => {
-        ctx.beginPath();
-        ctx.arc(cx, cy, cr, 0, Math.PI * 2);
-        ctx.fill();
-      });
-    }
-
-    // City Skyline Silhouette
-    const buildings = [
-      { x: 10, bw: 75, bh: 175 },
-      { x: 78, bw: 86, bh: 235 },
-      { x: 158, bw: 70, bh: 155 },
-      { x: 222, bw: 96, bh: 260 },
-      { x: 310, bw: 80, bh: 195 },
-      { x: 382, bw: 118, bh: 225 },
+    // Distant Skyscraper Towers with Lit Rooftop Accents (Reference Image 2 look)
+    const towers = [
+      { x: 60, bw: 95, bh: 470, rim: '#38bdf8' },
+      { x: 205, bw: 110, bh: 540, rim: '#f97316' },
+      { x: 380, bw: 105, bh: 510, rim: '#38bdf8' },
+      { x: 545, bw: 120, bh: 620, rim: '#7dd3fc' },
+      { x: 720, bw: 95, bh: 440, rim: '#fb923c' },
+      { x: 865, bw: 115, bh: 495, rim: '#38bdf8' },
     ];
-    const litSky = phase === 'night' || phase === 'sunset';
+    const litSky = phase === 'night' || phase === 'sunset' || phase === 'dawn';
 
-    buildings.forEach((b, idx) => {
-      const top = h - b.bh;
-      ctx.fillStyle =
-        phase === 'night'
-          ? idx % 2 === 0
-            ? '#080d18'
-            : '#0d1526'
-          : phase === 'sunset' || phase === 'dawn'
-            ? '#1e293b'
-            : '#475569';
-      ctx.fillRect(b.x, top, b.bw, b.bh);
+    towers.forEach((t, idx) => {
+      const top = h - t.bh;
+      const bGrad = ctx.createLinearGradient(t.x, top, t.x + t.bw, top);
+      bGrad.addColorStop(0, phase === 'night' ? '#0b1324' : '#334155');
+      bGrad.addColorStop(0.65, phase === 'night' ? '#132038' : '#475569');
+      bGrad.addColorStop(1, phase === 'night' ? '#070c17' : '#1e293b');
+      ctx.fillStyle = bGrad;
+      ctx.fillRect(t.x, top, t.bw, t.bh);
 
-      for (let wy = top + 16; wy < h - 18; wy += 16) {
-        for (let wx = b.x + 10; wx < b.x + b.bw - 12; wx += 14) {
-          const seed = (wx * 13 + wy * 7 + idx * 29) % 17;
-          if (litSky && seed < 5) {
-            ctx.fillStyle = seed === 0 ? '#bae6fd' : '#fde68a';
-            ctx.globalAlpha = 0.65;
-            ctx.fillRect(wx, wy, 6, 8);
-          } else if (!litSky) {
-            ctx.fillStyle = 'rgba(226, 232, 240, 0.25)';
-            ctx.fillRect(wx, wy, 6, 8);
+      // Glowing rooftop architectural rim
+      if (litSky) {
+        ctx.fillStyle = t.rim;
+        ctx.fillRect(t.x + 4, top, t.bw - 8, 5);
+      }
+
+      // Vertical curtain-wall mullions
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.lineWidth = 1.5;
+      for (let mx = t.x + 16; mx < t.x + t.bw; mx += 18) {
+        ctx.beginPath();
+        ctx.moveTo(mx, top + 12);
+        ctx.lineTo(mx, h - 180);
+        ctx.stroke();
+      }
+
+      // Lit tower office windows
+      for (let wy = top + 24; wy < h - 190; wy += 22) {
+        for (let wx = t.x + 12; wx < t.x + t.bw - 16; wx += 18) {
+          const seed = (wx * 17 + wy * 11 + idx * 37) % 13;
+          if (litSky && seed < 4) {
+            ctx.fillStyle = seed === 0 ? '#7dd3fc' : '#fde68a';
+            ctx.globalAlpha = 0.58;
+            ctx.fillRect(wx, wy, 9, 10);
           }
         }
       }
       ctx.globalAlpha = 1;
+    });
+
+    // Dense lower urban city lights (amber / crimson / cyan bokeh specks)
+    if (litSky) {
+      for (let i = 0; i < 420; i++) {
+        const lx = (i * 89 + 13) % w;
+        const ly = h - 270 + ((i * 53 + 7) % 260);
+        const mod = i % 7;
+        ctx.fillStyle =
+          mod === 0 ? '#38bdf8' : mod < 3 ? '#fb923c' : mod < 5 ? '#fde047' : '#ef4444';
+        ctx.globalAlpha = 0.45 + (i % 4) * 0.14;
+        ctx.fillRect(lx, ly, 4 + (i % 3), 3 + (i % 2));
+      }
+      ctx.globalAlpha = 1;
+    }
+  });
+}
+
+/**
+ * Rain-streaked glass texture overlay (Reference Image 3 vertical condensation streaks).
+ */
+export function getWindowRainGlassTexture(): THREE.CanvasTexture {
+  return createCachedCanvas('win-rain-glass-v1', 512, 512, (ctx, w, h) => {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < 190; i++) {
+      const x = (i * 73 + 19) % w;
+      const y = (i * 113 + 31) % h;
+      const len = 18 + (i % 5) * 14;
+      const grad = ctx.createLinearGradient(x, y, x, y + len);
+      grad.addColorStop(0, 'rgba(186, 230, 253, 0.02)');
+      grad.addColorStop(0.8, 'rgba(224, 242, 254, 0.35)');
+      grad.addColorStop(1, 'rgba(255, 255, 255, 0.55)');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = i % 4 === 0 ? 2 : 1.2;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + (i % 3 === 0 ? 1.5 : 0), y + len);
+      ctx.stroke();
+    }
+  });
+}
+
+/**
+ * Black & Gold Racing Gaming Chair backrest + cushion pattern (Reference Image 5).
+ */
+export function getGamingChairBackTexture(): THREE.CanvasTexture {
+  return createCachedCanvas('gaming-chair-back-v1', 512, 768, (ctx, w, h) => {
+    ctx.fillStyle = '#14151a';
+    ctx.fillRect(0, 0, w, h);
+
+    // Yellow/Gold angled flame side wing accents
+    ctx.fillStyle = '#eab308';
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.25);
+    ctx.lineTo(w * 0.22, h * 0.38);
+    ctx.lineTo(w * 0.14, h * 0.65);
+    ctx.lineTo(w * 0.26, h * 0.85);
+    ctx.lineTo(0, h * 0.92);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(w, h * 0.25);
+    ctx.lineTo(w * 0.78, h * 0.38);
+    ctx.lineTo(w * 0.86, h * 0.65);
+    ctx.lineTo(w * 0.74, h * 0.85);
+    ctx.lineTo(w, h * 0.92);
+    ctx.closePath();
+    ctx.fill();
+
+    // Inner orange-gold flame highlights
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.35);
+    ctx.lineTo(w * 0.14, h * 0.48);
+    ctx.lineTo(w * 0.08, h * 0.75);
+    ctx.lineTo(0, h * 0.82);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(w, h * 0.35);
+    ctx.lineTo(w * 0.86, h * 0.48);
+    ctx.lineTo(w * 0.92, h * 0.75);
+    ctx.lineTo(w, h * 0.82);
+    ctx.closePath();
+    ctx.fill();
+
+    // Center Gold Vertical Seam Line
+    ctx.strokeStyle = '#eab308';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.5, h * 0.16);
+    ctx.lineTo(w * 0.5, h * 0.88);
+    ctx.stroke();
+
+    // Six Gold Magatama Commas across upper chest
+    const magatamaPts = [
+      [w * 0.3, h * 0.26],
+      [w * 0.37, h * 0.24],
+      [w * 0.44, h * 0.23],
+      [w * 0.56, h * 0.23],
+      [w * 0.63, h * 0.24],
+      [w * 0.7, h * 0.26],
+    ];
+    ctx.fillStyle = '#eab308';
+    magatamaPts.forEach(([mx, my], idx) => {
+      ctx.beginPath();
+      ctx.arc(mx, my, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(mx + (idx < 3 ? 6 : -6), my + 4);
+      ctx.quadraticCurveTo(mx, my + 22, mx - (idx < 3 ? 8 : -8), my + 16);
+      ctx.lineTo(mx, my + 6);
+      ctx.fill();
     });
   });
 }
