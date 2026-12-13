@@ -8,7 +8,7 @@ export const AboutPanel: React.FC = () => {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-cyan-500/25 bg-cyan-500/5 p-4">
+      <div className="rounded-xl border border-cyan-500/30 bg-slate-900 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-xl font-bold text-slate-100">
@@ -47,7 +47,7 @@ export const AboutPanel: React.FC = () => {
 
       <section className="space-y-2">
         <p className="text-sm leading-relaxed text-slate-300">{profileData.about.summary}</p>
-        <p className="rounded-lg border border-slate-800 bg-slate-900/60 p-3 text-xs leading-relaxed text-slate-300">
+        <p className="rounded-lg border border-slate-800 bg-slate-900 p-3 text-xs leading-relaxed text-slate-200">
           <strong className="text-cyan-300">Objective:</strong>{' '}
           {profileData.about.careerObjective}
         </p>
@@ -78,7 +78,7 @@ export const AboutPanel: React.FC = () => {
       </section>
 
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="rounded-lg border border-slate-800 bg-slate-900/50 p-3">
+        <div className="rounded-lg border border-slate-800 bg-slate-900 p-3">
           <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Core Values
           </h4>
@@ -92,7 +92,7 @@ export const AboutPanel: React.FC = () => {
           </ul>
         </div>
 
-        <div className="rounded-lg border border-slate-800 bg-slate-900/50 p-3">
+        <div className="rounded-lg border border-slate-800 bg-slate-900 p-3">
           <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Quick Highlights
           </h4>

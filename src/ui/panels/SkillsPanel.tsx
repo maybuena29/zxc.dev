@@ -56,7 +56,7 @@ export const SkillsPanel: React.FC = () => {
       </div>
 
       {activeCategoryMeta && (
-        <p className="rounded-lg border border-slate-800 bg-slate-900/50 p-3 text-xs text-slate-300">
+        <p className="rounded-lg border border-slate-800 bg-slate-900 p-3 text-xs text-slate-200">
           {activeCategoryMeta.description}
         </p>
       )}
@@ -65,7 +65,7 @@ export const SkillsPanel: React.FC = () => {
         {filteredSkills.map((skill) => (
           <div
             key={skill.id}
-            className="rounded-xl border border-slate-800 bg-slate-900/70 p-3"
+            className="rounded-xl border border-slate-800 bg-slate-900 p-3"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">

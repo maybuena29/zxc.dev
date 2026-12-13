@@ -103,7 +103,7 @@ export const ProjectsPanel: React.FC = () => {
       </div>
 
       {/* Selected Project Case Study Card */}
-      <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/75 p-4">
+      <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-900 p-4">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-sky-500/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-sky-300">
