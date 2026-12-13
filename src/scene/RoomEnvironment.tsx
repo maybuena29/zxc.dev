@@ -56,25 +56,25 @@ export const RoomEnvironment: React.FC = () => {
         <meshStandardMaterial map={wallTex} roughness={0.88} />
       </mesh>
 
-      {/* West Cutaway Wall (X = -3.58, split around Window opening Z in [-2.55, -0.95], Y in [0.95, 2.75]) */}
+      {/* West Cutaway Wall (X = -3.58, split around 1.92m x 2.18m Window opening Z in [-2.70, -0.78], Y in [0.68, 2.86]) */}
       {/* Lower wall below window */}
-      <mesh position={[-3.58, 0.475, 0]} castShadow receiveShadow>
-        <boxGeometry args={[0.16, 0.95, 6.72]} />
+      <mesh position={[-3.58, 0.34, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.16, 0.68, 6.72]} />
         <meshStandardMaterial map={wallTex} roughness={0.88} />
       </mesh>
       {/* Upper header above window */}
-      <mesh position={[-3.58, 3.025, 0]} castShadow receiveShadow>
-        <boxGeometry args={[0.16, 0.55, 6.72]} />
+      <mesh position={[-3.58, 3.08, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.16, 0.44, 6.72]} />
         <meshStandardMaterial map={wallTex} roughness={0.88} />
       </mesh>
-      {/* Back-corner pillar (Z in [-3.36, -2.55]) */}
-      <mesh position={[-3.58, 1.85, -2.955]} castShadow receiveShadow>
-        <boxGeometry args={[0.16, 1.8, 0.81]} />
+      {/* Back-corner pillar (Z in [-3.36, -2.70]) */}
+      <mesh position={[-3.58, 1.77, -3.03]} castShadow receiveShadow>
+        <boxGeometry args={[0.16, 2.18, 0.66]} />
         <meshStandardMaterial map={wallTex} roughness={0.88} />
       </mesh>
-      {/* Front-west wall span (Z in [-0.95, +3.36]) */}
-      <mesh position={[-3.58, 1.85, 1.205]} castShadow receiveShadow>
-        <boxGeometry args={[0.16, 1.8, 4.31]} />
+      {/* Front-west wall span (Z in [-0.78, +3.36]) */}
+      <mesh position={[-3.58, 1.77, 1.29]} castShadow receiveShadow>
+        <boxGeometry args={[0.16, 2.18, 4.14]} />
         <meshStandardMaterial map={wallTex} roughness={0.88} />
       </mesh>
 
