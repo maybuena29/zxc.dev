@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   BookOpen,
   Cloud,
@@ -48,6 +48,29 @@ export const HudOverlay: React.FC = () => {
   const setControlsHelpOpen = useWorkspaceStore((s) => s.setControlsHelpOpen);
   const setMode2D = useWorkspaceStore((s) => s.setMode2D);
 
+  // Detect Netlify Deploy Preview floating toolbar ("Powered by Netlify") so
+  // mobile bottom controls lift cleanly above it instead of overlapping.
+  const [netlifyBadgePresent, setNetlifyBadgePresent] = useState(false);
+
+  useEffect(() => {
+    const checkNetlify = () => {
+      const isDeployPreviewHost =
+        typeof window !== 'undefined' &&
+        /deploy-preview-|--.*\.netlify\.app/i.test(window.location.hostname);
+      const hasInjectedNode = Boolean(
+        document.querySelector(
+          '[data-netlify-deploy-preview], #netlify-toolbar, netlify-toolbar, netlify-drawer, [id*="netlify" i], [class*="netlify" i], iframe[src*="netlify"], a[href*="netlify.com"], script[src*="netlify-drawer"]'
+        )
+      );
+      setNetlifyBadgePresent(isDeployPreviewHost || hasInjectedNode);
+    };
+
+    checkNetlify();
+    const observer = new MutationObserver(checkNetlify);
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     if (audioEnabled) {
       ambientAudio.start(rainEnabled);
@@ -66,7 +89,7 @@ export const HudOverlay: React.FC = () => {
     <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between">
       {/* Top Bar */}
       <header className="safe-top safe-x flex items-center justify-between gap-2">
-        <div className="pointer-events-auto flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-950/80 px-2.5 py-1.5 backdrop-blur-md">
+        <div className="pointer-events-auto flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-950/95 px-2.5 py-1.5">
           <button
             type="button"
             onClick={triggerCameraReset}
@@ -87,7 +110,7 @@ export const HudOverlay: React.FC = () => {
             type="button"
             onClick={() => setCommandPaletteOpen(true)}
             aria-label="Open quick search (Ctrl+K)"
-            className="flex h-9 items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/80 px-2.5 text-xs font-medium text-slate-200 backdrop-blur-md transition hover:border-cyan-400/50"
+            className="flex h-9 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950/95 px-2.5 text-xs font-medium text-slate-100 transition hover:border-cyan-400/60"
           >
             <Search className="h-3.5 w-3.5 text-cyan-400" />
             <span className="hidden sm:inline">Search</span>
@@ -100,7 +123,7 @@ export const HudOverlay: React.FC = () => {
             type="button"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'night' ? 'daylight' : 'night'} theme`}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-950/80 text-slate-200 backdrop-blur-md transition hover:border-cyan-400/50"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-950/95 text-slate-100 transition hover:border-cyan-400/60"
             title="Toggle Night / Daylight"
           >
             {theme === 'night' ? <Sun className="h-4 w-4 text-amber-300" /> : <Moon className="h-4 w-4 text-sky-300" />}
@@ -110,7 +133,7 @@ export const HudOverlay: React.FC = () => {
             type="button"
             onClick={randomizeWeather}
             aria-label={`Weather: ${weather}. Click to randomize weather`}
-            className="flex h-9 items-center gap-1.5 rounded-xl border border-cyan-400/45 bg-cyan-500/15 px-2.5 text-xs font-medium capitalize text-cyan-200 backdrop-blur-md transition hover:bg-cyan-500/25"
+            className="flex h-9 items-center gap-1.5 rounded-xl border border-cyan-400/50 bg-slate-950/95 px-2.5 text-xs font-medium capitalize text-cyan-200 transition hover:border-cyan-300"
             title={`Weather: ${weather} (Click to randomize)`}
           >
             {weather === 'sunny' && <Sun className="h-3.5 w-3.5 text-amber-300" />}
@@ -128,7 +151,7 @@ export const HudOverlay: React.FC = () => {
             className={`hidden h-9 w-9 items-center justify-center rounded-xl border backdrop-blur-md transition sm:flex ${
               audioEnabled
                 ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300'
-                : 'border-slate-700/80 bg-slate-950/80 text-slate-400'
+                : 'border-slate-700 bg-slate-950/95 text-slate-300'
             }`}
             title="Toggle Ambient Rain Audio"
           >
@@ -142,7 +165,7 @@ export const HudOverlay: React.FC = () => {
             className={`hidden h-9 w-9 items-center justify-center rounded-xl border backdrop-blur-md transition sm:flex ${
               physicsEnabled
                 ? 'border-cyan-400/50 bg-cyan-500/15 text-cyan-300'
-                : 'border-slate-700/80 bg-slate-950/80 text-slate-400'
+                : 'border-slate-700 bg-slate-950/95 text-slate-300'
             }`}
             title="Toggle Desk Physics"
           >
@@ -153,7 +176,7 @@ export const HudOverlay: React.FC = () => {
             type="button"
             onClick={triggerCameraReset}
             aria-label="Reset camera to overview"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-950/80 text-slate-200 backdrop-blur-md transition hover:border-cyan-400/50"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-950/95 text-slate-100 transition hover:border-cyan-400/60"
             title="Reset View"
           >
             <RotateCcw className="h-4 w-4" />
@@ -163,7 +186,7 @@ export const HudOverlay: React.FC = () => {
             type="button"
             onClick={() => setMode2D(true)}
             aria-label="Switch to 2D Reader Mode"
-            className="flex h-9 items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/80 px-2.5 text-xs font-medium text-slate-200 backdrop-blur-md transition hover:border-cyan-400/50"
+            className="flex h-9 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950/95 px-2.5 text-xs font-medium text-slate-100 transition hover:border-cyan-400/60"
             title="2D Reader Mode"
           >
             <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
@@ -174,7 +197,7 @@ export const HudOverlay: React.FC = () => {
             type="button"
             onClick={() => setControlsHelpOpen(!controlsHelpOpen)}
             aria-label="Toggle controls guide"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-950/80 text-slate-200 backdrop-blur-md transition hover:border-cyan-400/50"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-950/95 text-slate-100 transition hover:border-cyan-400/60"
             title="Controls Guide"
           >
             <HelpCircle className="h-4 w-4" />
@@ -219,7 +242,7 @@ export const HudOverlay: React.FC = () => {
 
       {/* Controls Guide Modal */}
       {controlsHelpOpen && (
-        <div className="pointer-events-auto fixed left-1/2 top-20 z-40 w-[calc(100%-1.5rem)] max-w-sm -translate-x-1/2 rounded-2xl border border-slate-700 bg-slate-950/95 p-4 text-xs text-slate-300 shadow-2xl backdrop-blur-xl">
+        <div className="pointer-events-auto fixed left-1/2 top-20 z-40 w-[calc(100%-1.5rem)] max-w-sm -translate-x-1/2 rounded-2xl border border-slate-700 bg-slate-950 p-4 text-xs text-slate-200 shadow-2xl">
           <div className="flex items-center justify-between border-b border-slate-800 pb-2">
             <h3 className="flex items-center gap-1.5 font-semibold text-slate-100">
               <Compass className="h-4 w-4 text-cyan-400" />
@@ -272,9 +295,11 @@ export const HudOverlay: React.FC = () => {
       {/* Bottom Zone Quick-Jump Navigation Dock */}
       <nav
         aria-label="Workspace zones"
-        className="safe-bottom safe-x pointer-events-auto flex justify-center"
+        className={`safe-bottom safe-x pointer-events-auto flex justify-center ${
+          netlifyBadgePresent ? 'mb-14 sm:mb-0' : ''
+        }`}
       >
-        <div className="zxc-no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-2xl border border-slate-700/80 bg-slate-950/85 p-1.5 shadow-2xl backdrop-blur-xl">
+        <div className="zxc-no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-2xl border border-slate-700 bg-slate-950/95 p-1.5 shadow-2xl">
           {STATION_ORDER.map((stationId) => {
             const meta = WORKSPACE_STATIONS[stationId];
             const isActive =
