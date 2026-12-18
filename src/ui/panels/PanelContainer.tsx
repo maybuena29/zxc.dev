@@ -31,7 +31,7 @@ export const PanelContainer: React.FC = () => {
   return (
     <aside
       aria-label={meta.label}
-      className="pointer-events-auto fixed inset-x-2 bottom-16 z-30 flex max-h-[68dvh] flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-950/[0.97] shadow-2xl sm:inset-x-auto sm:bottom-20 sm:right-4 sm:top-16 sm:max-h-none sm:w-[440px]"
+      className="pointer-events-auto fixed inset-x-2 bottom-16 top-28 z-30 flex flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-950/[0.97] shadow-2xl sm:inset-x-auto sm:bottom-20 sm:right-4 sm:top-16 sm:w-[440px]"
     >
       {/* Header */}
       <div className="flex items-start justify-between gap-3 border-b border-slate-800 px-4 py-3">

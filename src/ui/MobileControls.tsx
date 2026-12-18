@@ -15,7 +15,6 @@ export const MobileControls: React.FC = () => {
   const commandPaletteOpen = useWorkspaceStore((s) => s.commandPaletteOpen);
 
   const [isTouchDevice, setIsTouchDevice] = useState(false);
-  const [netlifyBadgePresent, setNetlifyBadgePresent] = useState(false);
   const [knobOffset, setKnobOffset] = useState({ x: 0, y: 0 });
   const joyOrigin = useRef<{ x: number; y: number } | null>(null);
   const lookTouch = useRef<{ id: number; x: number; y: number } | null>(null);
@@ -25,23 +24,10 @@ export const MobileControls: React.FC = () => {
       setIsTouchDevice(
         'ontouchstart' in window || navigator.maxTouchPoints > 0 || window.innerWidth < 768
       );
-      const isDeployPreview =
-        /deploy-preview-|--.*\.netlify\.app/i.test(window.location.hostname) ||
-        Boolean(
-          document.querySelector(
-            '[data-netlify-deploy-preview], #netlify-toolbar, netlify-toolbar, netlify-drawer, [id*="netlify" i], [class*="netlify" i], iframe[src*="netlify"], a[href*="netlify.com"], script[src*="netlify-drawer"]'
-          )
-        );
-      setNetlifyBadgePresent(isDeployPreview);
     };
     check();
     window.addEventListener('resize', check);
-    const observer = new MutationObserver(check);
-    observer.observe(document.body, { childList: true, subtree: true });
-    return () => {
-      window.removeEventListener('resize', check);
-      observer.disconnect();
-    };
+    return () => window.removeEventListener('resize', check);
   }, []);
 
   // Touch-drag anywhere on empty canvas to look around
@@ -124,9 +110,7 @@ export const MobileControls: React.FC = () => {
   return (
     <div
       data-joystick="true"
-      className={`pointer-events-auto fixed left-3 z-20 flex flex-col items-center gap-1 select-none touch-none ${
-        netlifyBadgePresent ? 'bottom-32' : 'bottom-20'
-      }`}
+      className="pointer-events-auto fixed bottom-4 left-3 z-20 flex flex-col items-center gap-1 select-none touch-none sm:bottom-20"
     >
       <div
         aria-label="Movement joystick"

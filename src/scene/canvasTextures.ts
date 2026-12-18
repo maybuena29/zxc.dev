@@ -201,61 +201,213 @@ export function getProjectMonitorTexture(
 }
 
 export function getCareerWallTexture(): THREE.CanvasTexture {
-  return createCachedCanvas('career-wall-v2', 1024, 480, (ctx, w, h) => {
+  return createCachedCanvas('career-wall-portrait-v3', 640, 840, (ctx, w, h) => {
     ctx.fillStyle = '#090d18';
     ctx.fillRect(0, 0, w, h);
 
-    ctx.strokeStyle = 'rgba(167, 139, 250, 0.28)';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(16, 16, w - 32, h - 32);
+    ctx.strokeStyle = 'rgba(167, 139, 250, 0.32)';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(20, 20, w - 40, h - 40);
 
     ctx.fillStyle = '#a78bfa';
     ctx.font = '600 18px monospace';
-    ctx.fillText('2017 — 2026', 48, 60);
+    ctx.fillText('2017 — 2026', 48, 70);
 
     ctx.fillStyle = '#f1f5f9';
     ctx.font = 'bold 34px sans-serif';
-    ctx.fillText('Career & Milestones', 48, 106);
+    ctx.fillText('Career & Milestones', 48, 114);
 
+    // Vertical timeline spine
     ctx.strokeStyle = '#334155';
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.moveTo(64, 255);
-    ctx.lineTo(w - 64, 255);
+    ctx.moveTo(88, 175);
+    ctx.lineTo(88, h - 85);
     ctx.stroke();
 
     const nodes = [
-      { year: '2017', title: 'STI SHS', sub: 'Mobile & Web', color: '#38bdf8' },
-      { year: '2019', title: 'Codefest', sub: 'Local Champion', color: '#fbbf24' },
-      { year: '2023', title: 'BSIT', sub: 'Magna Cum Laude', color: '#34d399' },
-      { year: '2023', title: '8NERGY IT', sub: 'Web Developer', color: '#22d3ee' },
-      { year: '2025+', title: 'ThinkBIT', sub: 'Backend Dev', color: '#a78bfa' },
+      { year: '2017', title: 'STI College SHS', sub: 'Mobile & Web Dev Track', color: '#38bdf8' },
+      { year: '2019', title: 'Codefest 2019', sub: 'Local Champion', color: '#fbbf24' },
+      { year: '2023', title: 'BSIT Honors', sub: 'Magna Cum Laude • Valedictorian', color: '#34d399' },
+      { year: '2023', title: '8NERGY IT Solutions', sub: 'Web Developer (ERP Systems)', color: '#22d3ee' },
+      { year: '2025+', title: 'ThinkBIT Solutions', sub: 'Backend Web Developer', color: '#a78bfa' },
     ];
 
     nodes.forEach((n, i) => {
-      const x = 115 + i * 195;
+      const y = 200 + i * 130;
       ctx.fillStyle = n.color;
       ctx.beginPath();
-      ctx.arc(x, 255, 13, 0, Math.PI * 2);
+      ctx.arc(88, y, 13, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = '#090d18';
       ctx.beginPath();
-      ctx.arc(x, 255, 5.5, 0, Math.PI * 2);
+      ctx.arc(88, y, 5.5, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = n.color;
-      ctx.font = 'bold 20px monospace';
-      ctx.fillText(n.year, x - 28, 220);
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText(n.year, 126, y - 16);
 
       ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 22px sans-serif';
-      ctx.fillText(n.title, x - 50, 310);
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText(n.title, 126, y + 14);
 
       ctx.fillStyle = '#94a3b8';
       ctx.font = '500 17px sans-serif';
-      ctx.fillText(n.sub, x - 50, 340);
+      ctx.fillText(n.sub, 126, y + 42);
     });
+  });
+}
+
+/**
+ * Authentic STI College Muñoz-EDSA Batch Valedictorian & Magna Cum Laude Certificate.
+ */
+export function getStiValedictorianCertTexture(): THREE.CanvasTexture {
+  return createCachedCanvas('sti-valedictorian-cert-v1', 1024, 740, (ctx, w, h) => {
+    // Ivory parchment paper
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, '#fdfbf4');
+    bg.addColorStop(1, '#f5efe0');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Outer Royal Blue Frame + Inner Gold Filigree Trim (STI colors: #0055a5 & #d4af37)
+    ctx.strokeStyle = '#004b93';
+    ctx.lineWidth = 14;
+    ctx.strokeRect(24, 24, w - 48, h - 48);
+
+    ctx.strokeStyle = '#d4af37';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(42, 42, w - 84, h - 84);
+
+    ctx.strokeStyle = 'rgba(0, 75, 147, 0.35)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(52, 52, w - 104, h - 104);
+
+    // Gold corner ornaments
+    [
+      [42, 42],
+      [w - 42, 42],
+      [42, h - 42],
+      [w - 42, h - 42],
+    ].forEach(([cx, cy]) => {
+      ctx.fillStyle = '#d4af37';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Top STI Crest Shield + Institution Name
+    ctx.fillStyle = '#004b93';
+    ctx.beginPath();
+    ctx.roundRect(w / 2 - 46, 68, 92, 52, 8);
+    ctx.fill();
+    ctx.strokeStyle = '#facc15';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(w / 2 - 42, 72, 84, 44);
+    ctx.fillStyle = '#facc15';
+    ctx.font = '900 28px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('STI', w / 2, 104);
+
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 26px Georgia, serif';
+    ctx.fillText('STI COLLEGE MUÑOZ-EDSA', w / 2, 158);
+
+    ctx.fillStyle = '#004b93';
+    ctx.font = 'bold 34px Georgia, serif';
+    ctx.fillText('CERTIFICATE OF ACADEMIC EXCELLENCE', w / 2, 220);
+
+    // Gold divider
+    ctx.strokeStyle = '#d4af37';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.24, 240);
+    ctx.lineTo(w * 0.76, 240);
+    ctx.stroke();
+
+    ctx.fillStyle = '#475569';
+    ctx.font = 'italic 21px Georgia, serif';
+    ctx.fillText('is proudly conferred upon', w / 2, 286);
+
+    // Recipient Name
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 48px Georgia, serif';
+    ctx.fillText('BENJIE MAYBUENA', w / 2, 350);
+
+    ctx.strokeStyle = '#004b93';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.22, 368);
+    ctx.lineTo(w * 0.78, 368);
+    ctx.stroke();
+
+    // Honors & Degree
+    ctx.fillStyle = '#334155';
+    ctx.font = '21px Georgia, serif';
+    ctx.fillText('for graduating with highest honors as', w / 2, 412);
+
+    ctx.fillStyle = '#b45309';
+    ctx.font = 'bold 30px Georgia, serif';
+    ctx.fillText('MAGNA CUM LAUDE  •  BATCH VALEDICTORIAN', w / 2, 456);
+
+    ctx.fillStyle = '#1e293b';
+    ctx.font = '600 22px Georgia, serif';
+    ctx.fillText('Bachelor of Science in Information Technology', w / 2, 498);
+    ctx.fillStyle = '#64748b';
+    ctx.font = '18px Georgia, serif';
+    ctx.fillText('Class of 2023  •  Quezon City, Philippines', w / 2, 530);
+
+    // Gold Foil Seal & Blue Ribbons (Lower Left)
+    ctx.fillStyle = '#004b93';
+    ctx.beginPath();
+    ctx.moveTo(185, 595);
+    ctx.lineTo(165, 675);
+    ctx.lineTo(190, 658);
+    ctx.lineTo(208, 675);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(215, 595);
+    ctx.lineTo(202, 675);
+    ctx.lineTo(222, 658);
+    ctx.lineTo(242, 675);
+    ctx.closePath();
+    ctx.fill();
+
+    const sealGrad = ctx.createRadialGradient(204, 590, 6, 204, 590, 44);
+    sealGrad.addColorStop(0, '#fef08a');
+    sealGrad.addColorStop(0.6, '#d4af37');
+    sealGrad.addColorStop(1, '#92400e');
+    ctx.fillStyle = sealGrad;
+    ctx.beginPath();
+    ctx.arc(204, 590, 42, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#78350f';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(204, 590, 32, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Formal Signature Lines (Lower Right)
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1.5;
+    [
+      [480, 'Academic Head'],
+      [760, 'School Administrator'],
+    ].forEach(([sx, role]) => {
+      ctx.beginPath();
+      ctx.moveTo((sx as number) - 105, 622);
+      ctx.lineTo((sx as number) + 105, 622);
+      ctx.stroke();
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 16px Georgia, serif';
+      ctx.fillText(role as string, sx as number, 646);
+    });
+
+    ctx.textAlign = 'left';
   });
 }
 

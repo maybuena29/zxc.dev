@@ -1,5 +1,54 @@
 [
   {
+    "id": "zxc-dev",
+    "title": "zxc.dev — 3D Developer Workspace",
+    "category": "Interactive 3D Web Application",
+    "featured": true,
+    "status": "Active",
+    "company": "Open Source / Independent",
+    "role": "Creator & Full-Stack / 3D Developer",
+    "repoUrl": "https://github.com/maybuena29/zxc.dev",
+    "period": {
+      "start": "2026-12",
+      "end": null
+    },
+    "summary": "Interactive 3D developer workspace portfolio built with React Three Fiber, Three.js, Rapier3D physics, and responsive mobile controls.",
+    "description": "Designed and built an immersive 3D virtual developer studio serving as the interactive portfolio for zxc.dev. Combines Three.js and React Three Fiber scene architecture with Rapier3D rigid-body physics, raycasted workspace stations, dynamic time-of-day and weather window lighting, procedural canvas textures, and responsive mobile touch joystick navigation.",
+    "responsibilities": [
+      "3D Scene & Interactive Workspace Architecture",
+      "Rapier3D Physics & Collision Integration",
+      "Camera Presets & First-Person / Touch Navigation",
+      "Procedural Canvas Textures & Lighting System",
+      "Mobile-Responsive HUD & Netlify Deployment"
+    ],
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Three.js",
+      "React Three Fiber",
+      "Drei",
+      "Rapier3D",
+      "Zustand",
+      "Tailwind CSS",
+      "Vite",
+      "Netlify",
+      "Git"
+    ],
+    "highlights": [
+      "Interactive 3D Studio Stations",
+      "Rapier3D Physics & Collisions",
+      "Dynamic Time & Weather Window",
+      "Mobile Touch Joystick & HUD",
+      "Adaptive Rendering Quality"
+    ],
+    "skills": [
+      "react",
+      "typescript",
+      "tailwind",
+      "git"
+    ]
+  },
+  {
     "id": "mystery-exchange",
     "title": "Mystery Exchange",
     "category": "Full-Stack Web Application",
