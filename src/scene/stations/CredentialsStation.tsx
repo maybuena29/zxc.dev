@@ -1,16 +1,19 @@
 import React, { useMemo } from 'react';
-import { RoundedBox, Text } from '@react-three/drei';
+import { RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import { InteractiveStation } from '../InteractiveStation';
+import { getStiValedictorianCertTexture } from '../canvasTextures';
 import { useWorkspaceStore } from '../../store/useWorkspaceStore';
 
 /**
- * Station 5: Floating Walnut Shelf above Monitor holding Framed Honors, Codefest Trophy & Plants.
+ * Station 5: Floating Walnut Shelf above Monitor holding the realistic
+ * STI College Muñoz-EDSA Batch Valedictorian Certificate, Codefest Trophy & Plants.
  */
 export const CredentialsStation: React.FC = () => {
   const theme = useWorkspaceStore((s) => s.theme);
   const isNight = theme === 'night';
   const woodColor = isNight ? '#754e32' : '#9c6e49';
+  const certTex = useMemo(() => getStiValedictorianCertTexture(), []);
 
   const trophyCupGeo = useMemo(() => {
     const pts = [
@@ -33,37 +36,41 @@ export const CredentialsStation: React.FC = () => {
         stationId="credentials"
         label="Credentials"
         accentColor="#fbbf24"
-        indicatorPosition={[0, 0.03, 0.18]}
       >
         {/* Floating Walnut Shelf */}
-        <RoundedBox args={[1.82, 0.04, 0.26]} radius={0.008} smoothness={2} castShadow receiveShadow>
+        <RoundedBox args={[1.86, 0.04, 0.26]} radius={0.008} smoothness={2} castShadow receiveShadow>
           <meshStandardMaterial color={woodColor} roughness={0.55} />
         </RoundedBox>
         {/* Subtle Cyan Underglow Bar */}
         <mesh position={[0, -0.022, -0.08]}>
-          <boxGeometry args={[1.68, 0.006, 0.016]} />
+          <boxGeometry args={[1.72, 0.006, 0.016]} />
           <meshBasicMaterial color="#38bdf8" />
         </mesh>
 
-        {/* Framed BSIT Magna Cum Laude Print */}
-        <group position={[0.18, 0.26, -0.04]} rotation={[-0.1, 0.05, 0]}>
-          <RoundedBox args={[0.42, 0.48, 0.026]} radius={0.006} smoothness={2} castShadow>
-            <meshStandardMaterial color="#0f172a" roughness={0.45} />
+        {/* Framed STI College Muñoz-EDSA Batch Valedictorian Certificate (1024x740 landscape) */}
+        <group position={[0.14, 0.25, -0.04]} rotation={[-0.08, 0.04, 0]}>
+          {/* Dark Wood & Gold Outer Frame */}
+          <RoundedBox args={[0.62, 0.46, 0.028]} radius={0.008} smoothness={2} castShadow>
+            <meshStandardMaterial color="#1f1610" roughness={0.48} />
           </RoundedBox>
           <mesh position={[0, 0, 0.015]}>
-            <planeGeometry args={[0.35, 0.41]} />
-            <meshStandardMaterial color="#f8fafc" roughness={0.8} />
+            <planeGeometry args={[0.57, 0.415]} />
+            <meshStandardMaterial color="#d4af37" metalness={0.75} roughness={0.28} />
           </mesh>
-          <Text position={[0, 0.06, 0.018]} fontSize={0.036} color="#0f172a" anchorX="center">
-            MAGNA CUM LAUDE
-          </Text>
-          <Text position={[0, -0.02, 0.018]} fontSize={0.026} color="#475569" anchorX="center">
-            Batch Valedictorian
-          </Text>
+          <mesh position={[0, 0, 0.017]}>
+            <planeGeometry args={[0.54, 0.39]} />
+            <meshStandardMaterial
+              map={certTex}
+              roughness={0.42}
+              emissive="#ffffff"
+              emissiveMap={certTex}
+              emissiveIntensity={isNight ? 0.22 : 0.06}
+            />
+          </mesh>
         </group>
 
-        {/* Golden Codefest 2019 Trophy */}
-        <group position={[-0.28, 0.02, 0.02]}>
+        {/* Golden Codefest 2019 Trophy (cleanly spaced left of certificate) */}
+        <group position={[-0.44, 0.02, 0.02]}>
           <RoundedBox args={[0.1, 0.045, 0.1]} radius={0.006} smoothness={2} position={[0, 0.022, 0]} castShadow>
             <meshStandardMaterial color="#0f172a" roughness={0.4} />
           </RoundedBox>
@@ -72,8 +79,8 @@ export const CredentialsStation: React.FC = () => {
           </mesh>
         </group>
 
-        {/* Small Potted Shelf Plants flanking the shelf */}
-        {[-0.68, 0.64].map((px, idx) => (
+        {/* Small Potted Shelf Plants cleanly spaced on far left & right */}
+        {[-0.74, 0.68].map((px, idx) => (
           <group key={px} position={[px, 0.02, 0.02]}>
             <mesh position={[0, 0.045, 0]} castShadow>
               <cylinderGeometry args={[0.048, 0.04, 0.09, 12]} />
