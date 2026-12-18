@@ -1,5 +1,104 @@
 [
   {
+    "id": "zxc-dev",
+    "title": "zxc.dev — 3D Developer Workspace",
+    "category": "Interactive 3D Web Application",
+    "featured": true,
+    "status": "Active",
+    "company": "Open Source / Independent",
+    "role": "Creator & Full-Stack / 3D Developer",
+    "repoUrl": "https://github.com/maybuena29/zxc.dev",
+    "period": {
+      "start": "2026-12",
+      "end": null
+    },
+    "summary": "Interactive 3D developer workspace portfolio built with React Three Fiber, Three.js, Rapier3D physics, and responsive mobile controls.",
+    "description": "Designed and built an immersive 3D virtual developer studio serving as the interactive portfolio for zxc.dev. Combines Three.js and React Three Fiber scene architecture with Rapier3D rigid-body physics, raycasted workspace stations, dynamic time-of-day and weather window lighting, procedural canvas textures, and responsive mobile touch joystick navigation.",
+    "responsibilities": [
+      "3D Scene & Interactive Workspace Architecture",
+      "Rapier3D Physics & Collision Integration",
+      "Camera Presets & First-Person / Touch Navigation",
+      "Procedural Canvas Textures & Lighting System",
+      "Mobile-Responsive HUD & Netlify Deployment"
+    ],
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Three.js",
+      "React Three Fiber",
+      "Drei",
+      "Rapier3D",
+      "Zustand",
+      "Tailwind CSS",
+      "Vite",
+      "Netlify",
+      "Git"
+    ],
+    "highlights": [
+      "Interactive 3D Studio Stations",
+      "Rapier3D Physics & Collisions",
+      "Dynamic Time & Weather Window",
+      "Mobile Touch Joystick & HUD",
+      "Adaptive Rendering Quality"
+    ],
+    "skills": [
+      "react",
+      "typescript",
+      "threejs",
+      "tailwind",
+      "git"
+    ]
+  },
+  {
+    "id": "pose",
+    "title": "POSE. — Minimalist Digital Self-Photo Studio",
+    "category": "Frontend Web Application",
+    "featured": true,
+    "status": "Active",
+    "company": "Open Source / Independent",
+    "role": "Creator & Frontend Developer",
+    "repoUrl": "https://github.com/maybuena29/pose",
+    "period": {
+      "start": "2026-11",
+      "end": null
+    },
+    "summary": "Mobile-first Korean self-photo booth and digital studio web app with real-time camera capture, curated filters, 4-cut layouts, and 300 DPI export.",
+    "description": "Built a 100% client-side mobile-first Korean self-photo booth web application (320px to 4K) where users capture photos via live getUserMedia() camera or uploads, shoot 4-Cut Burst Mode sequences with timers, apply 15 curated filter presets and real-time Canvas 2D adjustments, customize 9 dynamic layouts and 10 themes with drag-and-drop stickers and typography, and export or print at 300 DPI in PNG, JPG, or vector PDF via jsPDF.",
+    "responsibilities": [
+      "Mobile-First Self-Photo Studio UI (320px–4K)",
+      "WebRTC MediaDevices Camera & 4-Cut Burst Engine",
+      "HTML5 Canvas 2D Filter & Frame Rendering Pipeline",
+      "300 DPI Multi-Format Export & jsPDF Print Layout",
+      "100% Client-Side Privacy & Netlify Deployment"
+    ],
+    "technologies": [
+      "React",
+      "JavaScript",
+      "Vite",
+      "Tailwind CSS",
+      "HTML5 Canvas",
+      "jsPDF",
+      "Lucide React",
+      "Netlify",
+      "Git"
+    ],
+    "highlights": [
+      "4-Cut Korean Booth Burst Mode",
+      "9 Dynamic Photo Layouts",
+      "15 Presets & 10 Studio Themes",
+      "300 DPI PNG / JPG / PDF Export",
+      "100% Client-Side Privacy"
+    ],
+    "skills": [
+      "react",
+      "javascript",
+      "tailwind",
+      "html",
+      "css",
+      "git"
+    ]
+  },
+  {
     "id": "mystery-exchange",
     "title": "Mystery Exchange",
     "category": "Full-Stack Web Application",
